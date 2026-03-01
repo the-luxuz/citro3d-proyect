@@ -1,0 +1,22 @@
+{
+  "configurations": [
+    {
+      "name": "windows-gcc-x64",
+      "includePath": [
+        "${workspaceFolder}/**",
+        "C:/devkitPro/devkitARM/arm-none-eabi/include",
+        "C:/devkitPro/libctru/include",
+        "C:/devkitPro/portlibs/3ds/bin",
+        "C:/devkitPro/libctrpf/include"
+      ],
+      "defines": [
+        "__3DS__"
+      ],
+      "compilerPath": "C:/devkitPro/devkitARM/bin/arm-none-eabi-gcc.exe",
+      "cStandard": "${default}",
+      "cppStandard": "${default}",
+      "intelliSenseMode": "gcc-arm"
+    }
+  ],
+  "version": 4
+}

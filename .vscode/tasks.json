@@ -1,0 +1,92 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Compile 3DS Makefile",
+      "type": "shell",
+      "command": "make",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Generate icon.icn",
+      "type": "shell",
+      "command": "bannertool",
+      "args": [
+        "makesmdh",
+        "-i", "logo48.png",
+        "-s", "citro3d test",
+        "-l", "v1.0",
+        "-p", "The_Luxuz",
+        "-o", "icon.icn"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build CXI",
+      "type": "shell",
+      "command": "makerom",
+      "args": [
+        "-o", "${workspaceFolder}/build/citro3d_test.cxi",
+        "-rsf", "${workspaceFolder}/3ds.rsf",
+        "-target", "t",
+        "-elf", "${workspaceFolder}/citro3d_test.elf",
+        "-icon", "${workspaceFolder}/icon.icn"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build CFA",
+      "type": "shell",
+      "command": "makerom",
+      "args": [
+        "-o", "${workspaceFolder}/build/citro3d_test.cfa",
+        "-rsf", "${workspaceFolder}/3ds.rsf",
+        "-target", "t",
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build CIA",
+      "type": "shell",
+      "command": "makerom",
+      "args": [
+        "-f", "cia",
+        "-o", "${workspaceFolder}/citro3d_test.cia",
+        "-target", "t",
+        "-i", "${workspaceFolder}/build/citro3d_test.cxi:0:0",
+        "-i", "${workspaceFolder}/build/citro3d_test.cfa:1:1"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build All (Make + CIA)",
+      "dependsOn": [
+        "Compile 3DS Makefile",
+        "Generate icon.icn",
+        "Build CXI",
+        "Build CFA",
+        "Build CIA"
+      ],
+      "dependsOrder": "sequence",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}
